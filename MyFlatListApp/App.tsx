@@ -6,6 +6,7 @@ import {
   FlatList,
   TextInput,
   Button,
+  TouchableOpacity
 } from "react-native";
 
 // Row component for each user
@@ -13,6 +14,7 @@ const UserItem = ({
   name,
   age,
   favouritecolour,
+  onDelete,
 }: {
   name: string;
   age: number;
@@ -22,6 +24,10 @@ const UserItem = ({
     <Text style={styles.name}>Name: {name}</Text>
     <Text style={styles.age}>Age: {age}</Text>
     <Text style={styles.color}>Favourite Colour: {favouritecolour}</Text>
+
+    <TouchableOpacity style={styles.deleteButton} onPress={onDelete}>
+      <Text style={styles.btnText} >Delete</Text>
+    </TouchableOpacity>
   </View>
 );
 
@@ -53,6 +59,11 @@ export default function App() {
     setNewName("");
     setNewAge("");
     setNewColour("");
+
+    // Function to delete a user by id
+    const deleteUser = (id) => {
+      setUsers(users.filter(user => user.id !== id));
+    }
   };
 
   return (
@@ -92,6 +103,7 @@ export default function App() {
             name={item.name}
             age={item.age}
             favouritecolour={item.favouritecolour}
+            onDelete={() => deleteUser(item.id)}
           />
         )}
       />
@@ -138,5 +150,17 @@ const styles = StyleSheet.create({
   color: {
     fontSize: 14,
     color: "#333",
+  },
+
+  deleteButton: {
+    backgroundColor: '#ff4d4d',
+    padding: 8,
+    marginTop: 10,
+    borderRadius: 5,
+    alignItems: 'center',
+  },
+  btnText: {
+    color: '#fff',
+    fontWeight: 'bold',
   },
 });
